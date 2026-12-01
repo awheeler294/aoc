@@ -1,4 +1,4 @@
-use std::fs;
+use std::{fs, process::exit};
 
 use clap::Parser;
 
@@ -9,6 +9,7 @@ mod y2022;
 mod y2023;
 mod y2024;
 mod y2025;
+mod y2026;
 
 #[derive(Parser, Debug)]
 #[command(author, version, about, long_about = None)]
@@ -24,7 +25,12 @@ fn main() {
     println!("day {}", args.day);
 
     let path = format!("input/{}/day{}", args.year, args.day);
-    let data = fs::read_to_string(&path).expect(&format!("Cant read {}", &path));
+
+    let Ok(data) = fs::read_to_string(&path) else {
+        eprintln!("Cant read {}", &path);
+        exit(2);
+    };
+
     let lines = data.trim_end().split('\n').collect::<Vec<&str>>();
 
     match args.year.as_str() {
@@ -42,6 +48,9 @@ fn main() {
         }
         "2025" => {
             println!("{}", y2025::run_day(&args.day, &lines))
+        }
+        "2026" => {
+            println!("{}", y2026::run_day(&args.day, &lines))
         }
         _ => {
             println!("Unknown year {}", args.year);
