@@ -1,8 +1,5 @@
 use core::panic;
-use std::{
-    collections::{HashMap, HashSet},
-    usize,
-};
+use std::collections::{HashMap, HashSet};
 
 use crate::util::point::Point3;
 

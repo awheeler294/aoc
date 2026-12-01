@@ -1,4 +1,4 @@
-use std::{collections::HashMap, usize};
+use std::collections::HashMap;
 
 pub fn solve(input: &[&str]) -> String {
     let part1 = score_cards(input);

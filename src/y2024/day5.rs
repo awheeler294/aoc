@@ -1,4 +1,4 @@
-use std::{cmp::Ordering, collections::HashMap, u32};
+use std::{cmp::Ordering, collections::HashMap};
 
 pub fn solve(input: &[&str]) -> String {
     let part1 = solve_part_1(input);

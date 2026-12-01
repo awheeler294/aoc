@@ -1,4 +1,4 @@
-use std::{str::FromStr, usize};
+use std::str::FromStr;
 
 pub fn solve(input: &[&str]) -> String {
     let part1 = total_combinations(&input);

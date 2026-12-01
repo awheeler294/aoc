@@ -4,7 +4,6 @@ use std::{
     io::stdout,
     thread,
     time::Duration,
-    usize,
 };
 
 use log_update::LogUpdate;

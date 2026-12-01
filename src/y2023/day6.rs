@@ -1,4 +1,4 @@
-use std::{ops::Range, usize};
+use std::ops::Range;
 
 pub fn solve(input: &[&str]) -> String {
     let part1 = record_beating(&Race::parse_races(input));
