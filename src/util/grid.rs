@@ -38,11 +38,7 @@ where
     pub fn parse(lines: &[&str], parse_fn: fn(char) -> T) -> Self {
         let width = lines[0].len();
         let height = lines.len();
-        let spaces = lines
-            .join("")
-            .chars()
-            .map(|ch| parse_fn(ch))
-            .collect::<Vec<T>>();
+        let spaces = lines.join("").chars().map(parse_fn).collect::<Vec<T>>();
 
         Self {
             spaces,
@@ -318,10 +314,15 @@ where
 
     fn index(&self, index: (usize, usize)) -> &Self::Output {
         let (x, y) = index;
-        self.get(&Point::new(x, y)).expect(&format!(
-            "Could not get x: {x}, y: {y}. Grid bounds width: {}, height: {}",
-            self.width, self.height
-        ))
+
+        let Some(val) = self.get(&Point::new(x, y)) else {
+            panic!(
+                "Could not get x: {x}, y: {y}. Grid bounds width: {}, height: {}",
+                self.width, self.height
+            )
+        };
+
+        val
     }
 }
 
@@ -331,8 +332,12 @@ where
 {
     fn index_mut(&mut self, index: (usize, usize)) -> &mut T {
         let (x, y) = index;
-        self.get_mut(&Point::new(x, y))
-            .expect(&format!("Could not get x: {x}, y: {y}."))
+
+        let Some(val) = self.get_mut(&Point::new(x, y)) else {
+            panic!("Could not get x: {x}, y: {y}.")
+        };
+
+        val
     }
 }
 
@@ -343,10 +348,14 @@ where
     type Output = T;
 
     fn index(&self, index: &Point) -> &Self::Output {
-        self.get(index).expect(&format!(
-            "Could not get point {index:?}. Grid bounds width: {}, height: {}",
-            self.width, self.height
-        ))
+        let Some(val) = self.get(index) else {
+            panic!(
+                "Could not get point {index:?}. Grid bounds width: {}, height: {}",
+                self.width, self.height
+            )
+        };
+
+        val
     }
 }
 
@@ -355,8 +364,11 @@ where
     T: Clone + std::fmt::Debug + PartialEq + std::fmt::Display,
 {
     fn index_mut(&mut self, index: &Point) -> &mut T {
-        self.get_mut(index)
-            .expect(&format!("Could not get point {index:?}."))
+        let Some(val) = self.get_mut(index) else {
+            panic!("Could not get point {index:?}.")
+        };
+
+        val
     }
 }
 
